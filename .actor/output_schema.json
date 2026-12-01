@@ -1,0 +1,12 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "US CPSC Consumer Product Recalls Extractor Output",
+  "type": "object",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "CPSC Product Recalls",
+      "template": "{{links.apiDefaultDatasetUrl}}/items?view=overview"
+    }
+  }
+}

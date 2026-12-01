@@ -1,0 +1,28 @@
+{
+  "actorSpecification": 1,
+  "title": "CPSC Product Recalls",
+  "views": {
+    "overview": {
+      "title": "Overview",
+      "transformation": {
+        "fields": [
+          "recallNumber",
+          "recallDate",
+          "title",
+          "productNamesSummary",
+          "unitsAffectedText",
+          "unitsAffectedEstimate",
+          "hazardsSummary",
+          "remedyOptionsSummary",
+          "manufacturersSummary",
+          "retailersSummary",
+          "hasReportedInjuries",
+          "recallUrl"
+        ]
+      },
+      "display": {
+        "component": "table"
+      }
+    }
+  }
+}

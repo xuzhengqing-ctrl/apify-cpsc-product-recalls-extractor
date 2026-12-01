@@ -1,0 +1,108 @@
+{
+  "title": "US CPSC Consumer Product Recalls Extractor Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "keyword": {
+      "title": "Product or Title Keyword (Optional)",
+      "type": "string",
+      "description": "Optional keyword searched across both Product Name and Recall Title (e.g., stroller, battery, heater, crib, bicycle, toy).",
+      "editor": "textfield",
+      "default": ""
+    },
+    "manufacturer": {
+      "title": "Manufacturer Name (Optional)",
+      "type": "string",
+      "description": "Optional manufacturer firm name filter.",
+      "editor": "textfield",
+      "default": ""
+    },
+    "retailer": {
+      "title": "Retailer / Marketplace Filter (Optional)",
+      "type": "string",
+      "description": "Optional retailer or online marketplace name (e.g., Amazon, Walmart, Target, Costco, Home Depot).",
+      "editor": "textfield",
+      "default": ""
+    },
+    "hazard": {
+      "title": "Hazard Keyword (Optional)",
+      "type": "string",
+      "description": "Optional safety hazard keyword (e.g., fire, burn, choking, fall, tip-over, shock, lead).",
+      "editor": "textfield",
+      "default": ""
+    },
+    "productType": {
+      "title": "Product Type (Optional)",
+      "type": "string",
+      "description": "Optional CPSC product category keyword (e.g., Toys, Appliances, Furniture, Sports, Electronics).",
+      "editor": "textfield",
+      "default": ""
+    },
+    "manufacturerCountry": {
+      "title": "Country of Manufacture (Optional)",
+      "type": "string",
+      "description": "Optional country where the recalled product was manufactured (e.g., China, United States, Vietnam, Mexico).",
+      "editor": "textfield",
+      "default": ""
+    },
+    "upc": {
+      "title": "Product UPC Code (Optional)",
+      "type": "string",
+      "description": "Optional product UPC barcode to check against official CPSC recalls.",
+      "editor": "textfield",
+      "default": ""
+    },
+    "recallNumbers": {
+      "title": "Direct CPSC Recall Numbers (Optional)",
+      "type": "array",
+      "description": "Optional list of exact CPSC recall numbers to look up directly, bypassing date and keyword filters.",
+      "editor": "stringList",
+      "default": []
+    },
+    "recalledWithinDays": {
+      "title": "Recalled Within Last N Days",
+      "type": "integer",
+      "description": "Only return recalls announced within the last N days (0 for all time when another filter is set).",
+      "editor": "number",
+      "default": 180,
+      "minimum": 0,
+      "maximum": 3650
+    },
+    "onlyWithUpc": {
+      "title": "Only Recalls With UPC Barcodes",
+      "type": "boolean",
+      "description": "Return only recalls that include one or more structured product UPC codes for catalog matching.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "onlyWithInjuries": {
+      "title": "Only Recalls With Reported Injuries",
+      "type": "boolean",
+      "description": "Exclude recalls stating no injuries were reported to focus on higher-liability incidents.",
+      "editor": "checkbox",
+      "default": false
+    },
+    "sortBy": {
+      "title": "Sort Order",
+      "type": "string",
+      "description": "Order in which extracted recall records are ranked.",
+      "editor": "select",
+      "default": "date_desc",
+      "enum": ["date_desc", "units_desc", "date_asc"],
+      "enumTitles": [
+        "Newest Recalls First",
+        "Largest Affected Unit Volume First",
+        "Oldest Recalls First"
+      ]
+    },
+    "maxItems": {
+      "title": "Maximum Recalls to Extract",
+      "type": "integer",
+      "description": "Maximum number of CPSC product recall records to output.",
+      "editor": "number",
+      "default": 100,
+      "minimum": 1,
+      "maximum": 2000
+    }
+  }
+}

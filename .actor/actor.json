@@ -1,0 +1,16 @@
+{
+  "actorSpecification": 1,
+  "name": "apify-cpsc-product-recalls-extractor",
+  "title": "US CPSC Consumer Product Recalls Extractor",
+  "description": "Extract official US CPSC consumer product recalls with recalled products, UPC codes, unit counts, hazards, injuries, remedies, manufacturers, retailers, importers, and origin countries without proxies.",
+  "version": "1.0",
+  "meta": {
+    "templateId": "python-start"
+  },
+  "input": "./input_schema.json",
+  "output": "./output_schema.json",
+  "dockerfile": "../Dockerfile",
+  "storages": {
+    "dataset": "./dataset_schema.json"
+  }
+}
